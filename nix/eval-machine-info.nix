@@ -214,7 +214,7 @@ in rec {
 
     network =
       builtins.removeAttrs
-      (lib.fold (as: bs: as // bs) {} (network'.network or []))
+      (lib.foldr (as: bs: as // bs) {} (network'.network or []))
       [ "nixpkgs" ]  # Not serialisable
       ;
 
