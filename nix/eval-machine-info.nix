@@ -73,7 +73,7 @@ in rec {
     inherit (lib) optionalAttrs;
   })) [] importedPluginNixExprs);
 
-  defaults = network.defaults or [];
+  defaults = if network ? defaults then lib.flatten network.defaults else [];
 
   # Compute the definitions of the machines.
   nodes =
